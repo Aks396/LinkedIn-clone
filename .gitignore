@@ -1,0 +1,36 @@
+# Java Maven target directories
+**/target/
+*.class
+
+# Node.js
+**/node_modules/
+**/.next/
+**/out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# IDEs and Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# Log files
+*.log
+logs/
+**/logs/
+
+# Local configuration files
+**/application-local.properties
+**/.env
+**/.env.local
+**/.env.*.local

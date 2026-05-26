@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**, /api/v1/users/**
+          filters:
+            - StripPrefix=0
+        - id: profile-service
+          uri: lb://profile-service
+          predicates:
+            - Path=/api/v1/profiles/**
+          filters:
+            - StripPrefix=0
+        - id: feed-service
+          uri: lb://feed-service
+          predicates:
+            - Path=/api/v1/posts/**
+          filters:
+            - StripPrefix=0
+        - id: network-service
+          uri: lb://network-service
+          predicates:
+            - Path=/api/v1/network/**
+          filters:
+            - StripPrefix=0
+        - id: job-service
+          uri: lb://job-service
+          predicates:
+            - Path=/api/v1/jobs/**, /api/v1/companies/**
+          filters:
+            - StripPrefix=0
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
